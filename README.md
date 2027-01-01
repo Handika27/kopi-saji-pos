@@ -2,6 +2,8 @@
 
 Aplikasi kasir sederhana berbasis web untuk kafe. Tidak perlu install, tidak perlu server — cukup buka di browser dan langsung bisa dipakai.
 
+**Live demo:** [handika27.github.io/kopi-saji-pos](https://handika27.github.io/kopi-saji-pos/)
+
 ![Preview](Assets/preview.png)
 
 ---
