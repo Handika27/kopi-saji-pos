@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kopi Saji — Aplikasi Kasir POS</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="app-body antialiased">
+
+  <!-- =========================
+       TOAST NOTIFICATION CONTAINER
+  ========================== -->
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+  <div id="nav-tooltip" role="tooltip"></div>
+
+  <!-- =========================
+       SCREEN 1: DEMO LOGIN
+  ========================== -->
+  <section id="login-screen" class="min-h-screen flex items-center justify-center p-4 sm:p-6 lg:p-10">
+    <div class="login-shell w-full max-w-5xl rounded-[32px] p-4 sm:p-6 lg:p-7">
+      <div class="login-canvas rounded-[26px] p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+        <!-- Kolom Kiri: Bento Showcase -->
+        <div class="lg:col-span-7 flex flex-col gap-4 justify-between">
+          <!-- Dark Charcoal Hero Card -->
+          <div class="bento-card bento-dark p-6 sm:p-8 flex flex-col justify-between min-h-[260px]">
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-2xl flex items-center justify-center bg-coral text-white">
+                  <i data-lucide="coffee" class="w-5 h-5"></i>
+                </div>
+                <span class="font-extrabold text-lg tracking-tight text-white">Kopi <span class="text-coral">Saji</span></span>
+              </div>
+              <span class="pill-badge badge-yellow">POS Kafe v1.0</span>
+            </div>
+
+            <div class="my-6">
+              <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight tracking-tight text-white">
+                Kelola Pesanan Kopi Lebih Cepat &amp; Rapi.
+              </h1>
+              <p class="mt-3 text-sm sm:text-base text-gray-300 leading-relaxed max-w-lg">
+                Sistem kasir modern dengan filter menu instan, kalkulasi kembalian otomatis, struk siap cetak, dan ekspor laporan CSV dalam satu tampilan Bento.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-white/10">
+              <div class="flex items-center">
+                <div class="avatar-stack">
+                  <span class="avatar-dot bg-yellow-pastel text-ink">AR</span>
+                  <span class="avatar-dot bg-lavender-pastel text-ink">DN</span>
+                  <span class="avatar-dot bg-blue-pastel text-ink">SK</span>
+                  <span class="avatar-count bg-yellow-pastel text-ink">+12</span>
+                </div>
+                <span class="ml-3 text-xs font-medium text-gray-300">Tim barista &amp; kasir aktif</span>
+              </div>
+              <span class="text-xs font-semibold text-gray-300 flex items-center gap-1.5">
+                <i data-lucide="shield-check" class="w-4 h-4 text-coral"></i> Mode Demo Lokal
+              </span>
+            </div>
+          </div>
+
+          <!-- Two Mini Pastel Bento Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bento-card bento-yellow p-5 flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-3">
+                <span class="pill-badge badge-dark">Katalog</span>
+                <i data-lucide="sparkles" class="w-4 h-4 text-ink"></i>
+              </div>
+              <div>
+                <p class="text-xl font-extrabold text-ink">12 Menu Siap</p>
+                <p class="text-xs text-ink/75 mt-0.5">Kopi, Non-Kopi &amp; Pastry</p>
+              </div>
+              <div class="mt-4">
+                <div class="progress-track">
+                  <div class="progress-fill" style="width: 100%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bento-card bento-lavender p-5 flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-3">
+                <span class="pill-badge badge-white-outline">Status Awal</span>
+                <i data-lucide="inbox" class="w-4 h-4 text-ink"></i>
+              </div>
+              <div>
+                <p class="text-xl font-extrabold text-ink">Real State (Rp 0)</p>
+                <p class="text-xs text-ink/75 mt-0.5">Mulai bersih tanpa data dummy</p>
+              </div>
+              <div class="mt-4">
+                <div class="progress-track">
+                  <div class="progress-fill" style="width: 12%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Form Demo Login -->
+        <div class="lg:col-span-5 flex flex-col">
+          <div class="bento-card bento-white p-6 sm:p-8 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center gap-2 pill-badge badge-blue mb-4">
+                <span class="w-2 h-2 rounded-full bg-ink"></span>
+                Akses Kasir Demo
+              </div>
+              <h2 class="text-2xl font-extrabold tracking-tight text-ink">
+                Selamat datang di <span class="text-coral">Kopi Saji</span>
+              </h2>
+              <p class="text-sm text-muted mt-1.5 leading-relaxed">
+                Masukkan nama/password bebas atau tekan tombol masuk instan untuk membuka dashboard kasir.
+              </p>
+
+              <form id="login-form" class="mt-6 space-y-4" novalidate>
+                <div>
+                  <label for="login-username" class="block text-xs font-bold uppercase tracking-wider text-ink mb-1.5">
+                    Username / Nama Kasir
+                  </label>
+                  <div class="relative">
+                    <i data-lucide="user" class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input
+                      id="login-username"
+                      type="text"
+                      autocomplete="off"
+                      placeholder="misal: kasir.saji (bebas)"
+                      class="bento-input w-full pl-10 pr-4 py-3 text-sm"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="login-password" class="block text-xs font-bold uppercase tracking-wider text-ink mb-1.5">
+                    Password Demo
+                  </label>
+                  <div class="relative">
+                    <i data-lucide="lock" class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input
+                      id="login-password"
+                      type="password"
+                      placeholder="bebas diisi atau kosongkan"
+                      class="bento-input w-full pl-10 pr-11 py-3 text-sm"
+                    />
+                    <button
+                      type="button"
+                      id="toggle-password"
+                      aria-label="Tampilkan atau sembunyikan password"
+                      class="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-muted hover:text-ink transition-colors"
+                    >
+                      <i data-lucide="eye" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="pt-2 space-y-3">
+                  <button
+                    type="submit"
+                    class="btn-coral btn-tactile w-full py-3.5 px-5 text-sm font-bold flex items-center justify-center gap-2"
+                  >
+                    <span>Masuk ke Dashboard</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  </button>
+
+                  <div class="flex items-center gap-3 text-xs text-muted">
+                    <span class="h-px flex-1 bg-gray-200"></span>
+                    <span>atau akses cepat</span>
+                    <span class="h-px flex-1 bg-gray-200"></span>
+                  </div>
+
+                  <button
+                    type="button"
+                    id="btn-demo-login"
+                    class="btn-outline btn-tactile w-full py-3 px-5 text-sm font-bold flex items-center justify-center gap-2"
+                  >
+                    <i data-lucide="zap" class="w-4 h-4 text-coral"></i>
+                    <span>Masuk sebagai Kasir</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-gray-200 flex items-center justify-between text-xs text-muted">
+              <span>Shift Harian Siap</span>
+              <span class="font-semibold text-ink">Tanpa Registrasi</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       SCREEN 2: POS DASHBOARD
+  ========================== -->
+  <div id="app-screen" class="hidden min-h-screen p-0">
+    <div class="app-frame w-full flex flex-col lg:flex-row min-h-screen overflow-hidden">
+
+      <!-- Sidebar Vertikal Ramping (Desktop) -->
+      <aside class="sidebar-desktop hidden lg:flex flex-col items-center justify-between py-4 px-3 w-[80px] shrink-0">
+        <div class="flex flex-col items-center gap-6 w-full">
+          <!-- Brand Logo + Name -->
+          <div class="flex flex-col items-center gap-1.5 pt-1">
+            <div class="w-10 h-10 rounded-2xl flex items-center justify-center bg-coral text-white shrink-0">
+              <i data-lucide="coffee" class="w-5 h-5"></i>
+            </div>
+            <span class="text-[10px] font-extrabold tracking-tight text-white leading-tight text-center">Kopi<br/><span class="text-coral">Saji</span></span>
+          </div>
+
+          <!-- Divider -->
+          <div class="w-8 h-px bg-white/10"></div>
+
+          <!-- Nav Links -->
+          <nav class="flex flex-col items-center gap-2.5 w-full" aria-label="Navigasi Utama">
+            <button
+              type="button"
+              class="nav-btn active btn-tactile"
+              data-view="pos"
+              data-tooltip="Kasir & Menu"
+              aria-label="Kasir dan Katalog"
+            >
+              <i data-lucide="layout-grid" class="w-5 h-5"></i>
+            </button>
+            <button
+              type="button"
+              class="nav-btn btn-tactile"
+              data-view="history"
+              data-tooltip="Riwayat Transaksi"
+              aria-label="Riwayat Transaksi"
+            >
+              <i data-lucide="receipt-text" class="w-5 h-5"></i>
+            </button>
+            <button
+              type="button"
+              class="nav-btn btn-tactile"
+              data-view="menu"
+              data-tooltip="Kelola Stok & Menu"
+              aria-label="Kelola Stok dan Menu"
+            >
+              <i data-lucide="package-open" class="w-5 h-5"></i>
+            </button>
+            <button
+              type="button"
+              class="nav-btn btn-tactile"
+              data-view="summary"
+              data-tooltip="Ringkasan Harian"
+              aria-label="Ringkasan Harian"
+            >
+              <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+            </button>
+            <button
+              type="button"
+              class="nav-btn btn-tactile"
+              data-view="settings"
+              data-tooltip="Pengaturan"
+              aria-label="Pengaturan"
+            >
+              <i data-lucide="settings-2" class="w-5 h-5"></i>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Bottom Logout -->
+        <div class="flex flex-col items-center gap-3">
+          <button
+            type="button"
+            id="btn-logout"
+            class="sidebar-logout btn-tactile"
+            data-tooltip="Keluar"
+            aria-label="Keluar"
+          >
+            <i data-lucide="log-out" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Rounded White Canvas -->
+      <main class="app-canvas flex-1 bg-white flex flex-col min-w-0">
+
+        <!-- TOP HEADER -->
+        <header class="px-4 sm:px-5 lg:px-6 pt-3 pb-3 border-b border-gray-100 flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <!-- Brand Greeting -->
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <p class="text-sm sm:text-base text-muted font-medium">
+                Selamat datang di <span class="text-coral font-extrabold tracking-tight">Kopi Saji</span>
+              </p>
+              <p id="header-greeting-date" class="text-xs text-muted mt-0.5 flex items-center gap-1.5">
+                <i data-lucide="calendar-clock" class="w-3.5 h-3.5"></i>
+                <span>Memuat waktu...</span>
+              </p>
+            </div>
+            <!-- Mobile Logout Button -->
+            <button
+              type="button"
+              id="btn-logout-mobile"
+              class="lg:hidden icon-circle-btn btn-tactile"
+              title="Keluar"
+              aria-label="Keluar"
+            >
+              <i data-lucide="log-out" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Search + Bell/Cart + Profile -->
+          <div class="flex items-center gap-2.5 sm:gap-3 flex-wrap sm:flex-nowrap">
+            <!-- Capsule Search Bar with Coral Button -->
+            <div class="search-shell flex items-center flex-1 sm:flex-initial sm:w-[270px] lg:w-[310px] pl-3.5 pr-1.5 py-1.5">
+              <input
+                id="global-search"
+                type="text"
+                placeholder="Cari menu kopi atau pastry..."
+                class="w-full bg-transparent text-sm text-ink placeholder:text-muted focus:outline-none pr-2"
+              />
+              <button
+                type="button"
+                id="clear-search-btn"
+                class="hidden p-1 text-muted hover:text-ink mr-1 transition-colors"
+                aria-label="Hapus pencarian"
+              >
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+              <span class="w-8 h-8 rounded-xl bg-coral text-white flex items-center justify-center shrink-0">
+                <i data-lucide="search" class="w-4 h-4"></i>
+              </span>
+            </div>
+
+            <!-- Cart / Quick Jump Button -->
+            <button
+              type="button"
+              id="header-cart-btn"
+              class="relative icon-circle-btn btn-tactile shrink-0"
+              title="Buka Keranjang"
+              aria-label="Buka Keranjang"
+            >
+              <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+              <span
+                id="header-cart-badge"
+                class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-coral text-white text-[10px] font-bold flex items-center justify-center border border-white"
+              >0</span>
+            </button>
+
+            <!-- Bell Notification Shortcut -->
+            <button
+              type="button"
+              id="btn-notif"
+              class="hidden sm:inline-flex icon-circle-btn btn-tactile shrink-0"
+              title="Status Shift"
+              aria-label="Status Shift"
+            >
+              <i data-lucide="bell" class="w-4 h-4"></i>
+            </button>
+
+            <!-- Cashier Profile -->
+            <div class="hidden sm:flex items-center gap-2.5 pl-1">
+              <div
+                id="user-avatar-initials"
+                class="w-10 h-10 rounded-full bg-yellow-pastel border border-ink flex items-center justify-center text-sm font-extrabold text-ink shrink-0"
+              >
+                KD
+              </div>
+              <div class="leading-tight min-w-0">
+                <p id="user-display-name" class="text-sm font-bold text-ink truncate max-w-[130px]">Kasir Demo</p>
+                <p id="user-display-handle" class="text-xs text-muted truncate">@kopisaji_pos</p>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- MOBILE BOTTOM-STYLE TOP NAVIGATION TABS -->
+        <nav class="lg:hidden flex items-center gap-2 px-4 py-3 border-b border-gray-100 overflow-x-auto no-scrollbar" aria-label="Navigasi Mobile">
+          <button type="button" class="nav-pill active btn-tactile whitespace-nowrap" data-view="pos">
+            <i data-lucide="layout-grid" class="w-4 h-4"></i>
+            <span>Kasir &amp; Menu</span>
+          </button>
+          <button type="button" class="nav-pill btn-tactile whitespace-nowrap" data-view="history">
+            <i data-lucide="receipt-text" class="w-4 h-4"></i>
+            <span>Riwayat</span>
+          </button>
+          <button type="button" class="nav-pill btn-tactile whitespace-nowrap" data-view="menu">
+            <i data-lucide="package-open" class="w-4 h-4"></i>
+            <span>Stok &amp; Menu</span>
+          </button>
+          <button type="button" class="nav-pill btn-tactile whitespace-nowrap" data-view="summary">
+            <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+            <span>Laporan</span>
+          </button>
+          <button type="button" class="nav-pill btn-tactile whitespace-nowrap" data-view="settings">
+            <i data-lucide="settings-2" class="w-4 h-4"></i>
+            <span>Setelan</span>
+          </button>
+        </nav>
+
+        <!-- CONTENT WORKSPACE -->
+        <div class="flex-1 p-3 sm:p-4 lg:p-5 space-y-4">
+
+          <!-- =========================
+               VIEW 1: KASIR & KATALOG (POS)
+          ========================== -->
+          <section id="view-pos" class="view-section active space-y-4">
+            <!-- Section Header + Filter Pills -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div>
+                <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-ink">Kasir &amp; Menu</h1>
+                <p class="text-xs text-muted mt-0.5">Pilih menu ke keranjang untuk memproses pesanan pelanggan.</p>
+              </div>
+
+              <!-- Category Filter Pills -->
+              <div id="category-filters" class="flex items-center gap-2 flex-wrap" role="tablist" aria-label="Filter kategori menu">
+                <button type="button" class="category-pill active btn-tactile" data-category="Semua">Semua</button>
+                <button type="button" class="category-pill btn-tactile" data-category="Kopi">Kopi</button>
+                <button type="button" class="category-pill btn-tactile" data-category="Non-Kopi">Non-Kopi</button>
+                <button type="button" class="category-pill btn-tactile" data-category="Pastry">Pastry</button>
+              </div>
+            </div>
+
+            <!-- 3 Pastel Bento KPI Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <!-- KPI 1: Yellow Pastel -->
+              <article class="bento-card bento-yellow p-4 flex flex-col justify-between btn-tactile">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="pill-badge badge-dark">Pendapatan</span>
+                  <i data-lucide="wallet" class="w-4 h-4 text-ink"></i>
+                </div>
+                <div class="my-2">
+                  <p class="text-xs font-semibold text-ink/75">Omzet Hari Ini</p>
+                  <p id="kpi-revenue" class="text-xl lg:text-2xl font-extrabold tracking-tight text-ink mt-0.5">Rp 0</p>
+                </div>
+                <div>
+                  <div class="flex items-center justify-between text-[11px] font-semibold text-ink/80 mb-1">
+                    <span>Target Rp 500rb</span>
+                    <span id="kpi-revenue-pct">0%</span>
+                  </div>
+                  <div class="progress-track">
+                    <div id="kpi-revenue-bar" class="progress-fill" style="width: 0%"></div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- KPI 2: Lavender Pastel -->
+              <article class="bento-card bento-lavender p-4 flex flex-col justify-between btn-tactile">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="pill-badge badge-white-outline">Transaksi</span>
+                  <i data-lucide="receipt" class="w-4 h-4 text-ink"></i>
+                </div>
+                <div class="my-2">
+                  <p class="text-xs font-semibold text-ink/75">Total Transaksi</p>
+                  <p id="kpi-transactions" class="text-xl lg:text-2xl font-extrabold tracking-tight text-ink mt-0.5">0</p>
+                </div>
+                <div>
+                  <div class="flex items-center justify-between text-[11px] font-semibold text-ink/80 mb-1">
+                    <span>Rata-rata pesanan</span>
+                    <span id="kpi-avg-order">Rp 0</span>
+                  </div>
+                  <div class="progress-track">
+                    <div id="kpi-transactions-bar" class="progress-fill" style="width: 0%"></div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- KPI 3: Periwinkle Blue Pastel -->
+              <article class="bento-card bento-blue p-4 flex flex-col justify-between btn-tactile">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="pill-badge badge-white-outline">Volume</span>
+                  <i data-lucide="cup-soda" class="w-4 h-4 text-ink"></i>
+                </div>
+                <div class="my-2">
+                  <p class="text-xs font-semibold text-ink/75">Item Terjual</p>
+                  <p id="kpi-items-sold" class="text-xl lg:text-2xl font-extrabold tracking-tight text-ink mt-0.5">0 pcs</p>
+                </div>
+                <div>
+                  <div class="flex items-center justify-between text-[11px] font-semibold text-ink/80 mb-1">
+                    <span id="kpi-active-menus">12 menu aktif</span>
+                    <span>Siap jual</span>
+                  </div>
+                  <div class="progress-track">
+                    <div id="kpi-items-bar" class="progress-fill" style="width: 0%"></div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Main Split Workspace: Menu Catalog (8) + Sticky Dark Cart (4) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+              <!-- LEFT: Menu Grid + Recent Transactions Preview -->
+              <div class="lg:col-span-8 space-y-4 min-w-0">
+                <!-- Menu Grid -->
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-base font-bold text-ink">Katalog Produk</h2>
+                    <span id="menu-result-count" class="text-xs font-semibold text-muted">Menampilkan 12 menu</span>
+                  </div>
+
+                  <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
+                    <!-- Diisi dinamis oleh script.js -->
+                  </div>
+
+                  <!-- Empty Search State -->
+                  <div id="menu-empty-state" class="hidden bento-card bento-white p-8 text-center">
+                    <div class="w-12 h-12 rounded-2xl bg-yellow-pastel border border-ink flex items-center justify-center mx-auto mb-3">
+                      <i data-lucide="search-x" class="w-6 h-6 text-ink"></i>
+                    </div>
+                    <h3 class="font-bold text-ink">Menu tidak ditemukan</h3>
+                    <p class="text-xs text-muted mt-1 max-w-xs mx-auto">Coba kata kunci lain atau kembalikan filter kategori ke "Semua".</p>
+                    <button type="button" id="btn-reset-search" class="btn-outline btn-tactile mt-4 px-4 py-2 text-xs font-bold">
+                      Reset Pencarian &amp; Filter
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Recent Transactions Preview Card (Real Empty State Initially) -->
+                <div class="bento-card bento-white p-4 sm:p-5">
+                  <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div>
+                      <h2 class="text-lg font-extrabold text-ink">Riwayat Transaksi</h2>
+                      <p class="text-xs text-muted">Aktivitas pembayaran terbaru di shift ini</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <button
+                        type="button"
+                        id="btn-export-csv-pos"
+                        class="btn-outline btn-tactile px-3.5 py-2 text-xs font-bold flex items-center gap-1.5"
+                      >
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                        <span>Ekspor CSV</span>
+                      </button>
+                      <button
+                        type="button"
+                        id="btn-goto-history"
+                        class="text-xs font-bold text-coral hover:underline px-2 py-1"
+                      >
+                        Lihat semua
+                      </button>
+                    </div>
+                  </div>
+
+                  <div id="recent-transactions-container">
+                    <!-- Diisi dinamis oleh script.js (Empty State awal) -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- RIGHT: Sticky Dark Charcoal Cart Panel -->
+              <aside id="cart-panel" class="lg:col-span-4 lg:sticky lg:top-4 min-w-0">
+                <div class="bento-card bento-dark p-4 flex flex-col gap-3">
+                  <!-- Cart Header -->
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <span class="pill-badge badge-yellow">Keranjang</span>
+                      <span id="cart-count-badge" class="text-xs font-semibold text-gray-300">0 item</span>
+                    </div>
+                    <button
+                      type="button"
+                      id="btn-clear-cart"
+                      class="text-xs font-semibold text-gray-400 hover:text-coral transition-colors flex items-center gap-1"
+                      title="Kosongkan keranjang"
+                    >
+                      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                      <span>Kosongkan</span>
+                    </button>
+                  </div>
+
+                  <!-- Optional Customer / Table Name -->
+                  <div>
+                    <label for="cart-customer-name" class="block text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-1.5">
+                      Nama Pelanggan / Meja
+                    </label>
+                    <input
+                      id="cart-customer-name"
+                      type="text"
+                      placeholder="Walk-in (Opsional)"
+                      class="dark-input w-full px-3.5 py-2.5 text-sm"
+                    />
+                  </div>
+
+                  <!-- Cart Items Scroll Area -->
+                  <div class="cart-scroll max-h-[180px] overflow-y-auto pr-1 space-y-2">
+                    <div id="cart-items-list" class="space-y-2.5">
+                      <!-- Diisi dinamis oleh script.js -->
+                    </div>
+
+                    <!-- Cart Empty State -->
+                    <div id="cart-empty-state" class="py-8 px-4 text-center rounded-2xl border border-dashed border-white/20">
+                      <div class="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center mx-auto mb-2.5">
+                        <i data-lucide="shopping-bag" class="w-5 h-5 text-yellow-pastel"></i>
+                      </div>
+                      <p class="text-sm font-semibold text-white">Keranjang masih kosong</p>
+                      <p class="text-xs text-gray-400 mt-1">Pilih menu di katalog untuk membuat pesanan baru.</p>
+                    </div>
+                  </div>
+
+                  <!-- Calculation Breakdown -->
+                  <div class="pt-3 border-t border-white/15 space-y-2 text-sm">
+                    <div class="flex items-center justify-between text-gray-300">
+                      <span>Subtotal</span>
+                      <span id="cart-subtotal" class="font-semibold text-white">Rp 0</span>
+                    </div>
+
+                    <div class="flex items-center justify-between text-gray-300">
+                      <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                        <input id="cart-tax-toggle" type="checkbox" class="accent-coral w-4 h-4 rounded cursor-pointer" />
+                        <span>Pajak PB1 (10%)</span>
+                      </label>
+                      <span id="cart-tax-amount" class="font-semibold text-white">Rp 0</span>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-2 border-t border-white/10">
+                      <span class="text-sm font-bold text-gray-200">Total Tagihan</span>
+                      <span id="cart-total" class="text-xl font-extrabold text-yellow-pastel">Rp 0</span>
+                    </div>
+                  </div>
+
+                  <!-- Payment Method Selector -->
+                  <div>
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-2">Metode Pembayaran</p>
+                    <div class="grid grid-cols-3 gap-2">
+                      <button type="button" class="payment-method-btn active btn-tactile" data-method="Tunai">Tunai</button>
+                      <button type="button" class="payment-method-btn btn-tactile" data-method="QRIS">QRIS</button>
+                      <button type="button" class="payment-method-btn btn-tactile" data-method="Debit">Debit</button>
+                    </div>
+                  </div>
+
+                  <!-- Cash Payment & Change Calculator -->
+                  <div id="cash-payment-box" class="space-y-2.5">
+                    <div>
+                      <label for="cash-received-input" class="block text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-1.5">
+                        Uang Diterima (Rp)
+                      </label>
+                      <input
+                        id="cash-received-input"
+                        type="number"
+                        min="0"
+                        step="1000"
+                        inputmode="numeric"
+                        placeholder="0"
+                        class="dark-input w-full px-3.5 py-2.5 text-sm font-bold"
+                      />
+                    </div>
+
+                    <div class="grid grid-cols-4 gap-1.5">
+                      <button type="button" class="quick-cash-btn btn-tactile" data-cash="exact">Pas</button>
+                      <button type="button" class="quick-cash-btn btn-tactile" data-cash="20000">20rb</button>
+                      <button type="button" class="quick-cash-btn btn-tactile" data-cash="50000">50rb</button>
+                      <button type="button" class="quick-cash-btn btn-tactile" data-cash="100000">100rb</button>
+                    </div>
+
+                    <div id="cash-change-box" class="flex items-center justify-between rounded-2xl px-3.5 py-2.5 bg-white/5 border border-white/10">
+                      <span id="cash-change-label" class="text-xs font-semibold text-gray-300">Kembalian</span>
+                      <span id="cash-change-value" class="text-sm font-extrabold text-yellow-pastel">Rp 0</span>
+                    </div>
+                  </div>
+
+                  <!-- Non-Cash Status Info -->
+                  <div id="noncash-payment-box" class="hidden rounded-2xl px-3.5 py-3 bg-white/5 border border-white/10 flex items-center gap-2.5">
+                    <i data-lucide="badge-check" class="w-4 h-4 text-yellow-pastel shrink-0"></i>
+                    <p class="text-xs text-gray-300 leading-snug">
+                      Nominal dibayar otomatis sesuai total tagihan tanpa uang kembalian.
+                    </p>
+                  </div>
+
+                  <!-- Checkout Primary Coral CTA -->
+                  <button
+                    type="button"
+                    id="btn-checkout"
+                    disabled
+                    class="btn-coral btn-tactile w-full py-3.5 px-5 text-sm font-extrabold flex items-center justify-center gap-2 disabled:opacity-45 disabled:cursor-not-allowed disabled:transform-none"
+                  >
+                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                    <span>Proses Pembayaran</span>
+                  </button>
+                </div>
+              </aside>
+            </div>
+          </section>
+
+          <!-- =========================
+               VIEW 2: RIWAYAT TRANSAKSI
+          ========================== -->
+          <section id="view-history" class="view-section hidden space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <h1 class="text-2xl sm:text-[26px] font-extrabold tracking-tight text-ink">Riwayat Transaksi</h1>
+                <p class="text-xs sm:text-sm text-muted mt-0.5">Rekap lengkap pesanan hari ini, cetak ulang struk, atau ekspor CSV.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  id="btn-reset-shift"
+                  class="btn-outline btn-tactile px-4 py-2.5 text-xs font-bold flex items-center gap-1.5"
+                >
+                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                  <span>Reset Hari Ini</span>
+                </button>
+                <button
+                  type="button"
+                  id="btn-export-csv-history"
+                  class="btn-coral btn-tactile px-4 py-2.5 text-xs font-bold flex items-center gap-1.5"
+                >
+                  <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                  <span>Ekspor CSV</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Summary Strip -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="bento-card bento-yellow p-5">
+                <p class="text-xs font-semibold text-ink/75">Total Omzet</p>
+                <p id="history-kpi-revenue" class="text-2xl font-extrabold text-ink mt-1">Rp 0</p>
+              </div>
+              <div class="bento-card bento-lavender p-5">
+                <p class="text-xs font-semibold text-ink/75">Jumlah Struk</p>
+                <p id="history-kpi-count" class="text-2xl font-extrabold text-ink mt-1">0 transaksi</p>
+              </div>
+              <div class="bento-card bento-blue p-5">
+                <p class="text-xs font-semibold text-ink/75">Komposisi Bayar</p>
+                <p id="history-kpi-cash-ratio" class="text-sm font-extrabold text-ink mt-2">Tunai 0 • Non-Tunai 0</p>
+              </div>
+            </div>
+
+            <!-- History Controls -->
+            <div class="bento-card bento-white p-5 sm:p-6 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-2 flex-wrap" id="history-method-filters">
+                  <button type="button" class="history-method-btn active btn-tactile" data-method="Semua">Semua</button>
+                  <button type="button" class="history-method-btn btn-tactile" data-method="Tunai">Tunai</button>
+                  <button type="button" class="history-method-btn btn-tactile" data-method="QRIS">QRIS</button>
+                  <button type="button" class="history-method-btn btn-tactile" data-method="Debit">Debit</button>
+                </div>
+
+                <div class="relative w-full sm:w-64">
+                  <i data-lucide="search" class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                  <input
+                    id="history-search"
+                    type="text"
+                    placeholder="Cari ID / pelanggan / menu..."
+                    class="bento-input w-full pl-9 pr-3 py-2 text-xs"
+                  />
+                </div>
+              </div>
+
+              <!-- Table -->
+              <div id="history-table-wrapper" class="hidden overflow-x-auto">
+                <table class="w-full text-left border-collapse min-w-[680px]">
+                  <thead>
+                    <tr class="border-b border-gray-200 text-[11px] uppercase tracking-wider text-muted">
+                      <th class="py-3 pr-4 font-bold">ID Struk</th>
+                      <th class="py-3 px-4 font-bold">Waktu</th>
+                      <th class="py-3 px-4 font-bold">Pelanggan</th>
+                      <th class="py-3 px-4 font-bold">Pesanan</th>
+                      <th class="py-3 px-4 font-bold">Metode</th>
+                      <th class="py-3 px-4 font-bold text-right">Total</th>
+                      <th class="py-3 pl-4 font-bold text-right">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody id="history-table-body" class="divide-y divide-gray-100 text-sm">
+                    <!-- Diisi dinamis -->
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Empty State -->
+              <div id="history-empty-state" class="py-12 px-4 text-center">
+                <div class="w-16 h-16 rounded-3xl bg-lavender-pastel border border-ink flex items-center justify-center mx-auto mb-4">
+                  <i data-lucide="receipt-text" class="w-8 h-8 text-ink"></i>
+                </div>
+                <h3 class="text-lg font-extrabold text-ink">Riwayat Transaksi Masih Kosong</h3>
+                <p class="text-sm text-muted mt-1 max-w-sm mx-auto">
+                  Belum ada pesanan yang diselesaikan hari ini. Transaksi pertama Anda akan langsung tercatat di sini.
+                </p>
+                <button
+                  type="button"
+                  id="btn-history-goto-pos"
+                  class="btn-coral btn-tactile mt-5 px-5 py-2.5 text-sm font-bold inline-flex items-center gap-2"
+                >
+                  <i data-lucide="plus" class="w-4 h-4"></i>
+                  <span>Buat Pesanan Pertama</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- =========================
+               VIEW 3: KELOLA STOK & MENU
+          ========================== -->
+          <section id="view-menu" class="view-section hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h1 class="text-2xl sm:text-[26px] font-extrabold tracking-tight text-ink">Kelola Stok &amp; Menu</h1>
+                <p class="text-xs sm:text-sm text-muted mt-0.5">Pantau ketersediaan produk harian atau tambahkan menu musiman baru.</p>
+              </div>
+              <button
+                type="button"
+                id="btn-open-add-menu"
+                class="btn-coral btn-tactile px-5 py-2.5 text-sm font-bold inline-flex items-center justify-center gap-2"
+              >
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>Tambah Menu Baru</span>
+              </button>
+            </div>
+
+            <div id="menu-manage-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+              <!-- Diisi dinamis oleh script.js -->
+            </div>
+          </section>
+
+          <!-- =========================
+               VIEW 4: RINGKASAN HARIAN
+          ========================== -->
+          <section id="view-summary" class="view-section hidden space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-ink">Ringkasan Harian</h1>
+                <p class="text-xs text-muted mt-0.5">Analitik performa penjualan shift hari ini secara real-time.</p>
+              </div>
+              <button
+                type="button"
+                id="btn-export-csv-summary"
+                class="btn-outline btn-tactile px-4 py-2 text-xs font-bold inline-flex items-center gap-1.5"
+              >
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                <span>Ekspor CSV</span>
+              </button>
+            </div>
+
+            <!-- Summary KPI Strip -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+              <article class="bento-card bento-yellow p-4">
+                <p class="text-[11px] font-semibold text-ink/70 uppercase tracking-wide">Total Omzet</p>
+                <p id="sum-revenue" class="text-xl font-extrabold text-ink mt-1">Rp 0</p>
+                <p id="sum-revenue-target" class="text-[11px] text-ink/60 mt-1">0% dari target</p>
+              </article>
+              <article class="bento-card bento-lavender p-4">
+                <p class="text-[11px] font-semibold text-ink/70 uppercase tracking-wide">Transaksi</p>
+                <p id="sum-trx-count" class="text-xl font-extrabold text-ink mt-1">0</p>
+                <p id="sum-avg-order" class="text-[11px] text-ink/60 mt-1">Avg Rp 0</p>
+              </article>
+              <article class="bento-card bento-blue p-4">
+                <p class="text-[11px] font-semibold text-ink/70 uppercase tracking-wide">Item Terjual</p>
+                <p id="sum-items-sold" class="text-xl font-extrabold text-ink mt-1">0 pcs</p>
+                <p id="sum-unique-menu" class="text-[11px] text-ink/60 mt-1">0 varian menu</p>
+              </article>
+              <article class="bento-card bento-white border border-ink/10 p-4">
+                <p class="text-[11px] font-semibold text-ink/70 uppercase tracking-wide">Komposisi Bayar</p>
+                <p id="sum-cash-count" class="text-xl font-extrabold text-ink mt-1">Tunai 0</p>
+                <p id="sum-noncash-count" class="text-[11px] text-ink/60 mt-1">Non-Tunai 0</p>
+              </article>
+            </div>
+
+            <!-- Bottom two columns -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+
+              <!-- Kontribusi Omzet per Kategori -->
+              <div class="bento-card bento-white p-4 sm:p-5">
+                <div class="flex items-center justify-between mb-4">
+                  <div>
+                    <h2 class="text-sm font-extrabold text-ink">Kontribusi Omzet per Kategori</h2>
+                    <p class="text-[11px] text-muted mt-0.5">Berdasarkan total penjualan hari ini</p>
+                  </div>
+                  <span class="pill-badge badge-yellow">Hari Ini</span>
+                </div>
+                <div id="sum-category-breakdown" class="space-y-3">
+                  <!-- Diisi dinamis -->
+                </div>
+              </div>
+
+              <!-- Distribusi Metode Pembayaran -->
+              <div class="bento-card bento-white p-4 sm:p-5">
+                <div class="mb-4">
+                  <h2 class="text-sm font-extrabold text-ink">Distribusi Metode Pembayaran</h2>
+                  <p class="text-[11px] text-muted mt-0.5">Persentase dari total transaksi hari ini</p>
+                </div>
+                <div id="sum-payment-breakdown" class="space-y-3">
+                  <!-- Diisi dinamis -->
+                </div>
+              </div>
+
+              <!-- 5 Menu Terlaris -->
+              <div class="bento-card bento-white p-4 sm:p-5 lg:col-span-2">
+                <div class="flex items-center justify-between mb-4">
+                  <div>
+                    <h2 class="text-sm font-extrabold text-ink">5 Menu Terlaris Hari Ini</h2>
+                    <p class="text-[11px] text-muted mt-0.5">Berdasarkan jumlah item yang terjual</p>
+                  </div>
+                </div>
+                <div id="sum-top-menu" class="space-y-2">
+                  <!-- Diisi dinamis -->
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+          <!-- =========================
+               VIEW 5: PENGATURAN
+          ========================== -->
+          <section id="view-settings" class="view-section hidden space-y-4">
+            <div>
+              <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-ink">Pengaturan</h1>
+              <p class="text-xs text-muted mt-0.5">Sesuaikan identitas toko, struk, dan preferensi sistem kasir.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+
+              <!-- Identitas Toko -->
+              <div class="bento-card bento-white p-4 sm:p-5">
+                <div class="flex items-center gap-2 mb-4">
+                  <div class="w-8 h-8 rounded-xl bg-yellow-pastel border border-ink flex items-center justify-center shrink-0">
+                    <i data-lucide="store" class="w-4 h-4 text-ink"></i>
+                  </div>
+                  <div>
+                    <h2 class="text-sm font-extrabold text-ink">Identitas Toko</h2>
+                    <p class="text-[11px] text-muted">Tampil di header struk pembayaran</p>
+                  </div>
+                </div>
+                <div class="space-y-3">
+                  <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-ink mb-1.5">Nama Toko / Kafe</label>
+                    <input id="setting-store-name" type="text" class="bento-input w-full px-3.5 py-2.5 text-sm" placeholder="KOPI SAJI" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-ink mb-1.5">Alamat</label>
+                    <input id="setting-store-address" type="text" class="bento-input w-full px-3.5 py-2.5 text-sm" placeholder="Jl. Kopi No. 27" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-ink mb-1.5">Nomor Telepon</label>
+                    <input id="setting-store-phone" type="text" class="bento-input w-full px-3.5 py-2.5 text-sm" placeholder="0812-0000-0027" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-ink mb-1.5">Nama Kasir Aktif</label>
+                    <input id="setting-cashier-name" type="text" class="bento-input w-full px-3.5 py-2.5 text-sm" placeholder="Kasir Demo" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Preferensi Sistem -->
+              <div class="bento-card bento-white p-4 sm:p-5">
+                <div class="flex items-center gap-2 mb-4">
+                  <div class="w-8 h-8 rounded-xl bg-pastel-blue border border-ink flex items-center justify-center shrink-0">
+                    <i data-lucide="sliders-horizontal" class="w-4 h-4 text-ink"></i>
+                  </div>
+                  <div>
+                    <h2 class="text-sm font-extrabold text-ink">Preferensi Sistem</h2>
+                    <p class="text-[11px] text-muted">Atur perilaku default kasir</p>
+                  </div>
+                </div>
+                <div class="space-y-4">
+                  <!-- Tax Toggle -->
+                  <div class="flex items-center justify-between gap-3 py-2 border-b border-gray-100">
+                    <div>
+                      <p class="text-sm font-bold text-ink">Aktifkan PPN / PB1 Default</p>
+                      <p class="text-[11px] text-muted mt-0.5">Otomatis centang pajak 10% di keranjang</p>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                      <input id="setting-tax-default" type="checkbox" class="sr-only peer" />
+                      <div class="w-10 h-5 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:bg-coral after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5 border border-ink/20"></div>
+                    </label>
+                  </div>
+                  <!-- Revenue Target -->
+                  <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-ink mb-1.5">Target Omzet Harian (Rp)</label>
+                    <input id="setting-revenue-target" type="number" min="10000" step="10000" class="bento-input w-full px-3.5 py-2.5 text-sm" placeholder="500000" />
+                    <p class="text-[11px] text-muted mt-1">Dasar perhitungan % progress di KPI</p>
+                  </div>
+                  <!-- Order Target -->
+                  <div>
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-ink mb-1.5">Target Transaksi Harian</label>
+                    <input id="setting-order-target" type="number" min="1" step="1" class="bento-input w-full px-3.5 py-2.5 text-sm" placeholder="20" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Simpan Pengaturan -->
+              <div class="lg:col-span-2 flex items-center justify-between gap-3 flex-wrap">
+                <button
+                  type="button"
+                  id="btn-save-settings"
+                  class="btn-coral btn-tactile px-6 py-2.5 text-sm font-bold inline-flex items-center gap-2"
+                >
+                  <i data-lucide="save" class="w-4 h-4"></i>
+                  <span>Simpan Pengaturan</span>
+                </button>
+
+                <!-- Danger Zone -->
+                <div class="bento-card bento-white border border-coral/40 p-4 flex-1 min-w-0">
+                  <div class="flex items-start gap-3">
+                    <div class="w-8 h-8 rounded-xl bg-coral/10 border border-coral/30 flex items-center justify-center shrink-0 mt-0.5">
+                      <i data-lucide="alert-triangle" class="w-4 h-4 text-coral"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <p class="text-sm font-extrabold text-ink">Reset Data Demo</p>
+                      <p class="text-[11px] text-muted mt-0.5 leading-relaxed">
+                        Kembalikan 12 katalog menu bawaan, stok awal, keranjang kosong, dan hapus semua transaksi hari ini.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      id="btn-open-reset-settings"
+                      class="btn-outline btn-tactile px-3 py-1.5 text-xs font-bold border-coral/50 text-coral hover:bg-coral/5 shrink-0"
+                    >
+                      Reset
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- =========================
+       MODAL: STRUK PEMBAYARAN
+  ========================== -->
+  <div id="receipt-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="receipt-modal-title">
+    <div class="modal-panel w-full max-w-md bento-card bento-white p-6">
+      <div class="flex items-center justify-between mb-4 no-print">
+        <div class="flex items-center gap-2">
+          <span class="pill-badge badge-yellow">Lunas</span>
+          <h3 id="receipt-modal-title" class="text-base font-extrabold text-ink">Struk Pembayaran</h3>
+        </div>
+        <button type="button" id="btn-close-receipt" class="icon-circle-btn !w-8 !h-8" aria-label="Tutup struk">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Area Struk yang Dicetak -->
+      <div id="receipt-content" class="receipt-paper rounded-2xl p-5 text-sm">
+        <!-- Diisi dinamis oleh script.js -->
+      </div>
+
+      <div class="mt-5 grid grid-cols-2 gap-3 no-print">
+        <button
+          type="button"
+          id="btn-print-receipt"
+          class="btn-outline btn-tactile py-2.5 px-4 text-sm font-bold flex items-center justify-center gap-2"
+        >
+          <i data-lucide="printer" class="w-4 h-4"></i>
+          <span>Cetak Struk</span>
+        </button>
+        <button
+          type="button"
+          id="btn-new-transaction"
+          class="btn-coral btn-tactile py-2.5 px-4 text-sm font-bold flex items-center justify-center gap-2"
+        >
+          <i data-lucide="check" class="w-4 h-4"></i>
+          <span>Selesai</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================
+       MODAL: TAMBAH MENU BARU
+  ========================== -->
+  <div id="add-menu-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="add-menu-title">
+    <div class="modal-panel w-full max-w-md bento-card bento-white p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="add-menu-title" class="text-lg font-extrabold text-ink">Tambah Menu Baru</h3>
+        <button type="button" id="btn-close-add-menu" class="icon-circle-btn !w-8 !h-8" aria-label="Tutup modal">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="add-menu-form" class="space-y-4">
+        <div>
+          <label for="new-menu-name" class="block text-xs font-bold text-ink mb-1">Nama Menu</label>
+          <input id="new-menu-name" type="text" required placeholder="misal: Pandan Latte" class="bento-input w-full px-3.5 py-2.5 text-sm" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="new-menu-category" class="block text-xs font-bold text-ink mb-1">Kategori</label>
+            <select id="new-menu-category" class="bento-input w-full px-3 py-2.5 text-sm bg-white">
+              <option value="Kopi">Kopi</option>
+              <option value="Non-Kopi">Non-Kopi</option>
+              <option value="Pastry">Pastry</option>
+            </select>
+          </div>
+          <div>
+            <label for="new-menu-stock" class="block text-xs font-bold text-ink mb-1">Stok Awal</label>
+            <input id="new-menu-stock" type="number" min="1" max="999" required value="20" class="bento-input w-full px-3.5 py-2.5 text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label for="new-menu-price" class="block text-xs font-bold text-ink mb-1">Harga (Rp)</label>
+          <input id="new-menu-price" type="number" min="1000" step="500" required placeholder="25000" class="bento-input w-full px-3.5 py-2.5 text-sm" />
+        </div>
+
+        <div>
+          <label for="new-menu-desc" class="block text-xs font-bold text-ink mb-1">Deskripsi Singkat</label>
+          <input id="new-menu-desc" type="text" placeholder="Espresso lembut dengan sirup pandan" class="bento-input w-full px-3.5 py-2.5 text-sm" />
+        </div>
+
+        <div class="pt-2 flex items-center gap-3">
+          <button type="button" id="btn-cancel-add-menu" class="btn-outline btn-tactile flex-1 py-2.5 text-sm font-bold">
+            Batal
+          </button>
+          <button type="submit" class="btn-coral btn-tactile flex-1 py-2.5 text-sm font-bold">
+            Simpan Menu
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================
+       MODAL: KONFIRMASI RESET SHIFT
+  ========================== -->
+  <div id="confirm-reset-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-reset-title">
+    <div class="modal-panel w-full max-w-sm bento-card bento-white p-6 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-yellow-pastel border border-ink flex items-center justify-center mx-auto mb-3">
+        <i data-lucide="alert-triangle" class="w-6 h-6 text-ink"></i>
+      </div>
+      <h3 id="confirm-reset-title" class="text-lg font-extrabold text-ink">Reset Data Hari Ini?</h3>
+      <p class="text-sm text-muted mt-1.5 leading-relaxed">
+        Omzet kembali ke <strong>Rp 0</strong>, daftar riwayat dikosongkan, dan stok produk dikembalikan ke jumlah awal.
+      </p>
+      <div class="mt-5 flex items-center gap-3">
+        <button type="button" id="btn-cancel-reset" class="btn-outline btn-tactile flex-1 py-2.5 text-sm font-bold">
+          Batal
+        </button>
+        <button type="button" id="btn-confirm-reset" class="btn-coral btn-tactile flex-1 py-2.5 text-sm font-bold">
+          Ya, Reset
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Script -->
+  <script src="script.js"></script>
+</body>
+</html>
