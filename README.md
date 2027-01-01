@@ -1,8 +1,8 @@
-# ☕ Kopi Saji POS
+# Kopi Saji POS
 
 Aplikasi kasir berbasis web untuk kafe kecil hingga menengah. Dibangun murni dengan HTML, CSS, dan JavaScript — tanpa framework, tanpa backend, langsung jalan di browser.
 
-![Preview Kopi Saji POS](preview.svg)
+![Preview Kopi Saji POS](preview.png)
 
 ---
 
@@ -10,7 +10,7 @@ Aplikasi kasir berbasis web untuk kafe kecil hingga menengah. Dibangun murni den
 
 Kopi Saji POS dibuat sebagai solusi kasir harian yang ringan dan cepat. Tidak perlu install apapun — cukup buka file `index.html` di browser, login, dan mulai proses pesanan. Semua data tersimpan di memori selama sesi berlangsung.
 
-Tampilannya menggunakan desain **Bento** dengan palet pastel dan aksen coral, terinspirasi dari UI modern yang bersih tapi tetap fungsional untuk lingkungan kerja kasir yang sibuk.
+Tampilan menggunakan desain Bento dengan palet pastel dan aksen coral, cukup nyaman dipakai kasir dalam kondisi kerja yang cepat.
 
 ---
 
@@ -20,16 +20,16 @@ Tampilannya menggunakan desain **Bento** dengan palet pastel dan aksen coral, te
 - Katalog produk dengan filter kategori (Kopi, Non-Kopi, Pastry)
 - Pencarian menu real-time
 - Tambah/kurangi item ke keranjang langsung dari kartu produk
-- Animasi feedback per kartu — tanpa kedip seluruh halaman
+- Animasi feedback per kartu, tanpa kedip seluruh halaman saat interaksi
 
 **Keranjang & Pembayaran**
-- Nama pelanggan / nomor meja (opsional)
+- Input nama pelanggan atau nomor meja (opsional)
 - Toggle pajak PB1 10%
 - Tiga metode pembayaran: Tunai, QRIS, Debit
-- Kalkulasi kembalian otomatis + tombol nominal cepat (20rb, 50rb, 100rb)
+- Kalkulasi kembalian otomatis dengan tombol nominal cepat (20rb, 50rb, 100rb)
 
 **Struk**
-- Struk pembayaran otomatis muncul setelah transaksi selesai
+- Struk pembayaran muncul otomatis setelah transaksi selesai
 - Siap cetak langsung dari browser
 
 **Riwayat Transaksi**
@@ -40,21 +40,21 @@ Tampilannya menggunakan desain **Bento** dengan palet pastel dan aksen coral, te
 - Ekspor ke CSV (kompatibel Excel)
 
 **Ringkasan Harian**
-- KPI: total omzet, jumlah transaksi, item terjual, komposisi bayar
-- Kontribusi omzet per kategori (Kopi / Non-Kopi / Pastry)
+- KPI: total omzet, jumlah transaksi, item terjual, komposisi metode bayar
+- Kontribusi omzet per kategori
 - Distribusi metode pembayaran dalam persentase
 - 5 menu terlaris berdasarkan qty terjual
 
 **Kelola Stok & Menu**
-- Lihat status stok semua produk dengan indikator visual
+- Pantau status stok semua produk dengan indikator visual
 - Tambah/kurangi stok langsung dari grid
-- Tambah menu baru dengan form modal
+- Tambah menu baru via form modal
 
 **Pengaturan**
-- Nama toko, alamat, nomor telepon (tampil di struk)
+- Nama toko, alamat, nomor telepon (muncul di struk)
 - Nama kasir aktif
 - Default pajak on/off
-- Target omzet dan transaksi harian (dipakai di KPI progress bar)
+- Target omzet dan transaksi harian (dipakai di progress bar KPI)
 
 ---
 
@@ -63,7 +63,7 @@ Tampilannya menggunakan desain **Bento** dengan palet pastel dan aksen coral, te
 | Teknologi | Fungsi |
 |---|---|
 | HTML5 | Struktur halaman |
-| [Tailwind CSS](https://tailwindcss.com) (CDN) | Utility classes layout & spacing |
+| [Tailwind CSS](https://tailwindcss.com) (CDN) | Utility classes layout dan spacing |
 | Custom CSS | Animasi, tooltip, bento card style |
 | Vanilla JavaScript | Semua logika aplikasi |
 | [Lucide Icons](https://lucide.dev) (CDN) | Icon set |
@@ -79,15 +79,14 @@ Tidak ada build step, tidak ada `npm install`, tidak ada database.
 # Clone repo
 git clone https://github.com/Handika27/kopi-saji-pos.git
 
-# Buka langsung di browser
+# Buka di browser
 cd kopi-saji-pos
-# Klik dua kali index.html, atau:
 start index.html
 ```
 
-Atau buka via live server di VS Code untuk pengalaman reload otomatis.
+Atau pakai Live Server di VS Code untuk reload otomatis.
 
-**Login:** isi nama kasir bebas (atau kosongkan) → klik **Masuk ke Dashboard**. Tidak ada registrasi atau autentikasi nyata — ini mode demo lokal.
+Login: isi nama kasir bebas atau kosongkan, lalu klik **Masuk ke Dashboard**. Tidak ada autentikasi nyata, ini mode demo lokal.
 
 ---
 
@@ -97,8 +96,8 @@ Atau buka via live server di VS Code untuk pengalaman reload otomatis.
 kopi-saji-pos/
 ├── index.html      # Seluruh markup UI
 ├── style.css       # Custom styles, animasi, tooltip
-├── script.js       # State management & semua logika
-├── preview.svg     # Gambar preview README
+├── script.js       # State management dan semua logika
+├── preview.png     # Screenshot preview
 └── README.md
 ```
 
@@ -106,12 +105,12 @@ kopi-saji-pos/
 
 ## Catatan
 
-- Data tidak persisten — refresh halaman = data reset
-- Dirancang untuk layar desktop (1024px ke atas), mobile tersedia tapi layout optimal di desktop
+- Data tidak persisten, refresh halaman berarti data reset
+- Layout optimal di desktop (1024px ke atas), mobile tersedia tapi tidak diprioritaskan
 - Mode demo: tidak ada autentikasi nyata, tidak ada koneksi server
 
 ---
 
 ## Lisensi
 
-MIT — bebas digunakan dan dimodifikasi.
+MIT
