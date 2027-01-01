@@ -1,6 +1,6 @@
 # Kopi Saji POS
 
-Aplikasi kasir sederhana berbasis web untuk kafe. Tidak perlu install, tidak perlu server — cukup buka di browser dan langsung bisa dipakai.
+Aplikasi kasir berbasis web untuk kafe. Tidak perlu install — cukup buka di browser dan langsung bisa dipakai.
 
 **Live demo:** [handika27.github.io/kopi-saji-pos](https://handika27.github.io/kopi-saji-pos/)
 
@@ -16,23 +16,17 @@ Pilih menu dari katalog, masukkan ke keranjang, pilih metode bayar, selesai. Str
 **Kelola menu dan stok**
 Tambah menu baru, update stok, pantau mana yang hampir habis — semua dari satu halaman.
 
-**Lihat laporan harian**
-Omzet hari ini, jumlah transaksi, menu terlaris, dan rekap metode pembayaran. Bisa langsung ekspor ke Excel.
+**Laporan harian & ekspor**
+Lihat omzet, jumlah transaksi, menu terlaris, dan rekap metode pembayaran. Semua data transaksi bisa diekspor langsung ke file CSV yang bisa dibuka di Excel.
 
 **Pengaturan fleksibel**
-Nama toko, kasir aktif, pajak default, target omzet — bisa disesuaikan tanpa ubah kode.
+Nama toko, kasir aktif, pajak default, target omzet — bisa disesuaikan sesuai kebutuhan.
 
 ---
 
-## Metode pembayaran yang didukung
+## Metode pembayaran
 
 Tunai, QRIS, dan Debit. Untuk tunai ada kalkulasi kembalian otomatis.
-
----
-
-## Teknologi
-
-Dibangun dengan HTML, CSS, dan JavaScript biasa. Tidak ada framework, tidak ada database, tidak ada biaya server. Data tersimpan selama sesi browser berjalan.
 
 ---
 
@@ -45,12 +39,6 @@ start index.html
 ```
 
 Buka `index.html` di browser, isi nama kasir, masuk. Selesai.
-
----
-
-## Catatan
-
-Ini versi demo lokal — data akan hilang kalau halaman di-refresh. Cocok untuk keperluan uji coba atau dijadikan base pengembangan lebih lanjut.
 
 ---
 
